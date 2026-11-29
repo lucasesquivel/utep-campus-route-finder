@@ -205,6 +205,7 @@ export class CampusRepository {
 				toId: e.toId,
 				distanceM: e.distanceM,
 				slopePct: e.slopePct,
+				demSlopePct: e.demSlopePct,
 				hasStairs,
 				hasRamp: e.hasRamp ?? false,
 				accessibility: e.accessibility ?? (hasStairs ? 'inaccessible' : 'unknown')
@@ -216,7 +217,8 @@ export class CampusRepository {
 					id: `${e.id}:rev`,
 					fromId: e.toId,
 					toId: e.fromId,
-					slopePct: e.slopePct === undefined ? undefined : 0 - e.slopePct
+					slopePct: e.slopePct === undefined ? undefined : 0 - e.slopePct,
+					demSlopePct: e.demSlopePct === undefined ? undefined : 0 - e.demSlopePct
 				});
 			}
 		}

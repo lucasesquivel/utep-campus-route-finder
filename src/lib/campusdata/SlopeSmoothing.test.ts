@@ -44,7 +44,7 @@ function slopes(
 ) {
 	const dataset = new ElevationDataset(file(issues));
 	const result = new OsmCampusTransformer(dataset.transformOptions(derive, smooth)).transform(data);
-	return Object.fromEntries(result.data.edges.map((e) => [e.id, e.slopePct]));
+	return Object.fromEntries(result.data.edges.map((e) => [e.id, e.demSlopePct]));
 }
 
 describe('ElevationDataset.isSlopeSmoothable', () => {
@@ -108,12 +108,23 @@ describe('smoothing short segments', () => {
 		const result = new OsmCampusTransformer(dataset.transformOptions(true, true)).transform(
 			osm({ highway: 'footway' }, 3)
 		);
-		expect(result.data.edges.every((e) => e.slopePct === undefined)).toBe(true);
+		expect(result.data.edges.every((e) => e.demSlopePct === undefined)).toBe(true);
 	});
 
-	it('lets a tagged incline win over a smoothed grade', () => {
-		const s = slopes(osm({ highway: 'footway', incline: '3%' }), allShort);
-		expect(Object.values(s).every((v) => v === 3)).toBe(true);
+	it('keeps a tagged incline as the slope and adds no DEM slope next to it', () => {
+		const dataset = new ElevationDataset(file(allShort));
+		const edges = new OsmCampusTransformer(dataset.transformOptions(true, true)).transform(
+			osm({ highway: 'footway', incline: '3%' })
+		).data.edges;
+		expect(edges.every((e) => e.slopePct === 3 && e.demSlopePct === undefined)).toBe(true);
+	});
+
+	it('stores DEM slopes apart from slopePct, which only OSM incline tags set', () => {
+		const dataset = new ElevationDataset(file(allShort));
+		const edges = new OsmCampusTransformer(dataset.transformOptions(true, true)).transform(osm())
+			.data.edges;
+		expect(edges.every((e) => e.slopePct === undefined)).toBe(true);
+		expect(edges.every((e) => e.demSlopePct !== undefined)).toBe(true);
 	});
 
 	it('never derives a slope for stairs (they are penalized by stair rules)', () => {
@@ -130,7 +141,7 @@ describe('smoothing short segments', () => {
 		await repo.loadCampusData();
 		const forward = repo.getNeighboringPaths('n5').find((e) => e.id === 'w1:4')!;
 		const reverse = repo.getNeighboringPaths('n6').find((e) => e.id === 'w1:4:rev')!;
-		expect(forward.slopePct).toBeGreaterThan(0);
-		expect(reverse.slopePct).toBeCloseTo(-forward.slopePct!, 5);
+		expect(forward.demSlopePct).toBeGreaterThan(0);
+		expect(reverse.demSlopePct).toBeCloseTo(-forward.demSlopePct!, 5);
 	});
 });

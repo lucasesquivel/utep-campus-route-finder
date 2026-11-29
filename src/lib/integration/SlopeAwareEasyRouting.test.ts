@@ -27,18 +27,17 @@ const transform = (derive: boolean, smooth: boolean): RawCampusData =>
 
 const ownSlopesOnly = transform(true, false); // only segments whose own slope is reliable
 const smoothed = transform(true, true); // what the app uses
-const noSlopes = transform(false, false);
 
 const ownById = new Map(ownSlopesOnly.edges.map((e) => [e.id, e]));
 const nonStairs = smoothed.edges.filter((e) => !e.hasStairs);
 const newlySmoothed = smoothed.edges.filter(
-	(e) => e.slopePct !== undefined && ownById.get(e.id)!.slopePct === undefined
+	(e) => e.demSlopePct !== undefined && ownById.get(e.id)!.demSlopePct === undefined
 );
 
 describe('slope handling on the real campus data', () => {
 	it('adds slopes to far more walkable segments than reliable-only slopes did', () => {
 		const share = (edges: typeof nonStairs) =>
-			edges.filter((e) => e.slopePct !== undefined).length / nonStairs.length;
+			edges.filter((e) => e.demSlopePct !== undefined).length / nonStairs.length;
 		const ownShare = share(ownSlopesOnly.edges.filter((e) => !e.hasStairs));
 		expect(ownShare).toBeLessThan(0.45); // reliable-only: about 39%
 		expect(share(nonStairs)).toBeGreaterThan(0.7); // with smoothing: about 75%
@@ -47,20 +46,19 @@ describe('slope handling on the real campus data', () => {
 
 	it('never changes a slope that was already reliable', () => {
 		for (const edge of smoothed.edges) {
-			const own = ownById.get(edge.id)!.slopePct;
-			if (own !== undefined) expect(edge.slopePct).toBe(own);
+			const own = ownById.get(edge.id)!.demSlopePct;
+			if (own !== undefined) expect(edge.demSlopePct).toBe(own);
 		}
 	});
 
 	it('keeps every smoothed grade physically plausible for a walkway (at most 15%)', () => {
-		const grades = newlySmoothed.map((e) => Math.abs(e.slopePct!));
+		const grades = newlySmoothed.map((e) => Math.abs(e.demSlopePct!));
 		expect(grades.every((g) => Number.isFinite(g) && g <= 15)).toBe(true);
 	});
 
 	it('gives no slope to stairs', () => {
-		const baseline = new Map(noSlopes.edges.map((e) => [e.id, e.slopePct]));
 		for (const edge of smoothed.edges.filter((e) => e.hasStairs)) {
-			expect(edge.slopePct).toBe(baseline.get(edge.id));
+			expect(edge.demSlopePct).toBeUndefined();
 		}
 	});
 
@@ -75,7 +73,7 @@ describe('slope handling on the real campus data', () => {
 			.map(([id]) => id);
 		const byId = new Map(smoothed.edges.map((e) => [e.id, e]));
 		expect(structures.length).toBeGreaterThan(0);
-		for (const id of structures) expect(byId.get(id)?.slopePct).toBeUndefined();
+		for (const id of structures) expect(byId.get(id)?.demSlopePct).toBeUndefined();
 	});
 
 	it('signs each reverse direction opposite to its forward direction', async () => {
@@ -86,8 +84,8 @@ describe('slope handling on the real campus data', () => {
 		const reverse = new Map<string, number | undefined>();
 		for (const node of graph.getNodes()) {
 			for (const edge of graph.getNeighbors(node.id)) {
-				if (edge.id.endsWith(':rev')) reverse.set(edge.id.slice(0, -4), edge.slopePct);
-				else forward.set(edge.id, edge.slopePct);
+				if (edge.id.endsWith(':rev')) reverse.set(edge.id.slice(0, -4), edge.demSlopePct);
+				else forward.set(edge.id, edge.demSlopePct);
 			}
 		}
 		let checked = 0;

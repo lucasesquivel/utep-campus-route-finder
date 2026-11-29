@@ -88,6 +88,9 @@ export class CampusGraph {
 		if (edge.slopePct !== undefined && !Number.isFinite(edge.slopePct)) {
 			throw new MalformedDataError(`Edge ${edge.id} has invalid slope: ${edge.slopePct}`);
 		}
+		if (edge.demSlopePct !== undefined && !Number.isFinite(edge.demSlopePct)) {
+			throw new MalformedDataError(`Edge ${edge.id} has invalid DEM slope: ${edge.demSlopePct}`);
+		}
 		if (!ACCESSIBILITY_STATUSES.has(edge.accessibility)) {
 			throw new MalformedDataError(
 				`Edge ${edge.id} has invalid accessibility: ${String(edge.accessibility)}`

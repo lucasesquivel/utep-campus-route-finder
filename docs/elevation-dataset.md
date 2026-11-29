@@ -106,8 +106,11 @@ OSM.
 
 - `ElevationDataset` (`src/lib/campusdata/ElevationDataset.ts`) loads the file and validates it.
 - The app (`src/lib/server/campus.ts`) attaches the elevations to graph nodes and enables slopes
-  with `transformOptions(true, true)`, so **slopes now reach Routing and Easiest routing uses
-  them** (Shortest and ADA are unchanged). Route summaries also report elevation gain and loss.
+  with `transformOptions(true, true)`. DEM slopes are stored in their own field (`demSlopePct`,
+  read by Routing as `demGradePercent`) and **only Easiest routing reads it**. `slopePct` still
+  holds only OSM `incline` tags, so Shortest and ADA routes are exactly what they were without
+  the DEM slopes (tested in `DemSlopesOnlyAffectEasy.test.ts`). Route summaries also report
+  elevation gain and loss.
 - A segment gets a slope in one of three ways:
   1. A numeric OSM `incline` tag, if the way has one.
   2. Its own DEM grade, when no slope issue was found for it (about 1,250 segments).
@@ -123,8 +126,9 @@ OSM.
   maximum 11.2%; it never changes a slope that was already reliable.
 - Gain and loss on routes over footbridges are overstated, because nodes on a bridge get the
   ground elevation beneath it. The net change between the route's ends is unaffected.
-- Tests: `src/lib/campusdata/SlopeSmoothing.test.ts` (synthetic path) and
-  `src/lib/integration/SlopeAwareEasyRouting.test.ts` (real data and real routes).
+- Tests: `src/lib/campusdata/SlopeSmoothing.test.ts` (synthetic path),
+  `src/lib/integration/SlopeAwareEasyRouting.test.ts` (real data and real routes) and
+  `src/lib/integration/DemSlopesOnlyAffectEasy.test.ts` (Shortest and ADA unchanged).
 
 ## Still to do before relying on the slopes
 

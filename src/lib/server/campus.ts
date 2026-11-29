@@ -25,7 +25,7 @@ class DiskOsmCampusDataSource implements CampusDataSource {
     const osm = JSON.parse(raw) as OsmData;
 
     // USGS 1 m DEM elevations preprocessed by scripts/preprocess-dem.ts.
-    // Slopes on: own grade when reliable, a longer stretch's grade when only too short.
+    // DEM slopes on (own grade, or a longer stretch's when only too short); only Easiest routing reads them.
     const elevationFile = path.resolve(
       process.cwd(),
       'static/data/campus-elevation.json'

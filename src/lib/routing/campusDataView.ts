@@ -53,6 +53,8 @@ export interface PathTraversalView {
 	readonly distanceM: number;
 	readonly elevationChangeM: number | null;
 	readonly gradePercent: number | null;
+	/** DEM-derived grade for this direction; only Easiest routing reads it. */
+	readonly demGradePercent?: number | null;
 }
 
 /** Entrance fields read by Routing (Section 6.8). */

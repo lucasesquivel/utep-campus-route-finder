@@ -209,14 +209,15 @@ export class OsmCampusTransformer {
 			}
 
 			segments.forEach((segment, index) => {
-				const slopePct =
-					taggedSlope ?? (hasStairs ? undefined : this.derivedSlope(segments, index));
+				const demSlopePct =
+					taggedSlope === undefined && !hasStairs ? this.derivedSlope(segments, index) : undefined;
 				edges.push({
 					id: segment.id,
 					fromId: segment.a.id,
 					toId: segment.b.id,
 					distanceM: segment.distanceM,
-					slopePct,
+					slopePct: taggedSlope,
+					demSlopePct,
 					hasStairs,
 					hasRamp,
 					accessibility
