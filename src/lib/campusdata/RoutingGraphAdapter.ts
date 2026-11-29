@@ -74,7 +74,8 @@ export class RoutingGraphAdapter {
 			toNodeId: edge.toId,
 			distanceM: edge.distanceM,
 			elevationChangeM,
-			gradePercent: edge.slopePct ?? null
+			gradePercent: edge.slopePct ?? null,
+			demGradePercent: edge.demSlopePct ?? null
 		};
 	}
 

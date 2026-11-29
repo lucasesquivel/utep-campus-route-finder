@@ -32,6 +32,8 @@ export interface PathEdge {
 	readonly distanceM: number;
 	/** Percent grade in the from -> to direction (positive = uphill), if known. */
 	readonly slopePct?: number;
+	/** Percent grade derived from the DEM, from -> to. Read by Easiest routing only. */
+	readonly demSlopePct?: number;
 	readonly hasStairs: boolean;
 	readonly hasRamp: boolean;
 	/** Stairs are always 'inaccessible'. */
@@ -107,6 +109,8 @@ export interface PathTraversal {
 	readonly distanceM: number;
 	readonly elevationChangeM: number | null;
 	readonly gradePercent: number | null;
+	/** DEM-derived grade for this direction; only Easiest routing reads it. */
+	readonly demGradePercent?: number | null;
 }
 
 /** A building entrance as Routing reads it (CD-4). */
@@ -135,6 +139,8 @@ export interface RawEdge {
 	toId: string;
 	distanceM: number;
 	slopePct?: number;
+	/** Percent grade derived from the DEM (never from OSM tags); only Easiest routing reads it. */
+	demSlopePct?: number;
 	hasStairs?: boolean;
 	hasRamp?: boolean;
 	/** Defaults to 'unknown', or 'inaccessible' for stairs. */
