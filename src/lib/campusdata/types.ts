@@ -52,6 +52,30 @@ export interface Building {
 	readonly centroid?: LngLat;
 }
 
+/**
+ * Where a building's height came from: the OSM `height` tag, its `building:levels` count, or
+ * an assumed default for its building type. Only 'height' is a measured value.
+ */
+export type BuildingHeightSource = 'height' | 'levels' | 'type-default';
+
+/**
+ * A building footprint with an estimated height, for drawing simple 3D blocks on the map.
+ * Display only: Routing never reads these. Heights are meters above the ground.
+ */
+export interface BuildingVolume {
+	/** Same `b<wayId>` id as the matching Building, when the building is also selectable. */
+	readonly id: string;
+	/** OSM name, when the building has one. */
+	readonly name?: string;
+	/** Outline ring (closed: first point repeated last). */
+	readonly footprint: readonly LngLat[];
+	/** Top of the block; always greater than minHeightM. */
+	readonly heightM: number;
+	/** Bottom of the block: 0, unless the structure is raised (e.g., a canopy). */
+	readonly minHeightM: number;
+	readonly heightSource: BuildingHeightSource;
+}
+
 /** GeoJSON of building footprints, ready for a MapLibre `geojson` source. */
 export interface BuildingFeatureCollection {
 	type: 'FeatureCollection';

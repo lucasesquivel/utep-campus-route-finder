@@ -1,10 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { MapLibreRenderer } from '../MapLibreRenderer';
-	import type { Building, RouteResult } from '../types';
+	import type { Building, BuildingVolume, RouteResult } from '../types';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 
-	let { buildings, route }: { buildings: Building[]; route: RouteResult | null } = $props();
+	let {
+		buildings,
+		buildingVolumes = [],
+		route
+	}: {
+		buildings: Building[];
+		buildingVolumes?: BuildingVolume[];
+		route: RouteResult | null;
+	} = $props();
 	let container: HTMLDivElement;
 	let renderer: MapLibreRenderer | undefined;
 	let mapError = $state('');
@@ -13,6 +21,7 @@
 		try {
 			renderer = new MapLibreRenderer(container);
 			renderer.setBuildings(buildings);
+			renderer.setBuildingVolumes(buildingVolumes);
 			renderer.setRoute(route);
 			renderer.map.on('error', () => {
 				mapError = 'Some map tiles could not be loaded. Check your internet connection.';
@@ -25,6 +34,9 @@
 
 	$effect(() => {
 		renderer?.setBuildings(buildings);
+	});
+	$effect(() => {
+		renderer?.setBuildingVolumes(buildingVolumes);
 	});
 	$effect(() => {
 		renderer?.setRoute(route);
@@ -71,5 +83,10 @@
 		cursor: pointer;
 		box-shadow: 0 2px 8px #0006;
 		font-size: 18px;
+	}
+	:global(.maplibregl-ctrl-group button.campus-view-toggle) {
+		font-weight: 700;
+		font-size: 12px;
+		color: #092f57;
 	}
 </style>

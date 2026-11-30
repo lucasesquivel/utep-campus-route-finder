@@ -8,6 +8,16 @@ export interface Building {
 	coordinates: LngLat;
 }
 
+/** A building footprint drawn as a 3D block. Heights are estimates, in meters above ground. */
+export interface BuildingVolume {
+	id: string;
+	name?: string;
+	/** Closed outline ring in [longitude, latitude] order. */
+	footprint: LngLat[];
+	heightM: number;
+	minHeightM: number;
+}
+
 export interface RouteRequest {
 	startBuildingId: string;
 	destinationBuildingId: string;
