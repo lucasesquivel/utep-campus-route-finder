@@ -5,11 +5,18 @@
 	import RouteControls from '../lib/ui/components/RouteControls.svelte';
 	import RouteFeedback from '../lib/ui/components/RouteFeedback.svelte';
 	import { HttpRouteService } from '../lib/ui/RouteService';
-	import { NoRouteError, type Building, type RouteMode, type RouteResult } from '../lib/ui/types';
+	import {
+		NoRouteError,
+		type Building,
+		type BuildingVolume,
+		type RouteMode,
+		type RouteResult
+	} from '../lib/ui/types';
 
 	// Buildings come from the server (+page.server.ts), which reads the campus data.
-	let { data }: { data: { buildings: Building[] } } = $props();
+	let { data }: { data: { buildings: Building[]; buildingVolumes: BuildingVolume[] } } = $props();
 	const buildings = $derived(data.buildings);
+	const buildingVolumes = $derived(data.buildingVolumes);
 	const routeService = new HttpRouteService('/api/route');
 
 	let startBuildingId = $state('');
@@ -112,10 +119,13 @@
 			<RouteFeedback {route} {error} {loading} />
 			<p class="notice">
 				Building locations and routes come from the campus data in this project. Routes are
-				calculated by the Controller.
+				calculated by the Controller. 3D building heights are estimated from OpenStreetMap floor
+				counts.
 			</p>
 		</section>
-		<section class="map-panel" aria-label="Campus map"><CampusMap {buildings} {route} /></section>
+		<section class="map-panel" aria-label="Campus map">
+			<CampusMap {buildings} {buildingVolumes} {route} />
+		</section>
 	</main>
 </div>
 
