@@ -15,6 +15,14 @@ export {
 	type SlopeIssue
 } from './ElevationDataset';
 export { findConnectedComponents, describeDisconnectedComponents } from './topology';
+export {
+	extractBuildingVolumes,
+	estimateBuildingHeight,
+	METERS_PER_LEVEL,
+	DEFAULT_LEVELS_BY_TYPE,
+	FALLBACK_LEVELS,
+	type BuildingHeightEstimate
+} from './BuildingVolumes';
 export type {
 	OsmData,
 	OsmElement,

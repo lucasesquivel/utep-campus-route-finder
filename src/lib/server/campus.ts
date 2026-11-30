@@ -28,7 +28,7 @@ class DiskOsmCampusDataSource implements CampusDataSource {
     const osm = JSON.parse(raw) as OsmData;
 
     // USGS 1 m DEM elevations preprocessed by scripts/preprocess-dem.ts.
-    // Slopes stay disabled (false) until the DEM slopes are validated.
+    // DEM slopes on (own grade, or a longer stretch's when only too short); only Easiest routing reads them.
     const elevationFile = path.resolve(
       process.cwd(),
       'static/data/campus-elevation.json'
@@ -41,7 +41,7 @@ class DiskOsmCampusDataSource implements CampusDataSource {
       // Approximate, unverified entrances where OSM
       // does not contain a mapped entrance.
       fallbackEntranceDistanceM: 45,
-      ...elevation.transformOptions(false)
+      ...elevation.transformOptions(true, true)
     });
 
     const result = transformer.transform(osm);

@@ -32,6 +32,8 @@ export interface PathEdge {
 	readonly distanceM: number;
 	/** Percent grade in the from -> to direction (positive = uphill), if known. */
 	readonly slopePct?: number;
+	/** Percent grade derived from the DEM, from -> to. Read by Easiest routing only. */
+	readonly demSlopePct?: number;
 	readonly hasStairs: boolean;
 	readonly hasRamp: boolean;
 	/** Stairs are always 'inaccessible'. */
@@ -48,6 +50,30 @@ export interface Building {
 	/** Outline ring (closed: first point repeated last), for drawing on the map. */
 	readonly footprint?: readonly LngLat[];
 	readonly centroid?: LngLat;
+}
+
+/**
+ * Where a building's height came from: the OSM `height` tag, its `building:levels` count, or
+ * an assumed default for its building type. Only 'height' is a measured value.
+ */
+export type BuildingHeightSource = 'height' | 'levels' | 'type-default';
+
+/**
+ * A building footprint with an estimated height, for drawing simple 3D blocks on the map.
+ * Display only: Routing never reads these. Heights are meters above the ground.
+ */
+export interface BuildingVolume {
+	/** Same `b<wayId>` id as the matching Building, when the building is also selectable. */
+	readonly id: string;
+	/** OSM name, when the building has one. */
+	readonly name?: string;
+	/** Outline ring (closed: first point repeated last). */
+	readonly footprint: readonly LngLat[];
+	/** Top of the block; always greater than minHeightM. */
+	readonly heightM: number;
+	/** Bottom of the block: 0, unless the structure is raised (e.g., a canopy). */
+	readonly minHeightM: number;
+	readonly heightSource: BuildingHeightSource;
 }
 
 /** GeoJSON of building footprints, ready for a MapLibre `geojson` source. */
@@ -107,6 +133,8 @@ export interface PathTraversal {
 	readonly distanceM: number;
 	readonly elevationChangeM: number | null;
 	readonly gradePercent: number | null;
+	/** DEM-derived grade for this direction; only Easiest routing reads it. */
+	readonly demGradePercent?: number | null;
 }
 
 /** A building entrance as Routing reads it (CD-4). */
@@ -135,6 +163,8 @@ export interface RawEdge {
 	toId: string;
 	distanceM: number;
 	slopePct?: number;
+	/** Percent grade derived from the DEM (never from OSM tags); only Easiest routing reads it. */
+	demSlopePct?: number;
 	hasStairs?: boolean;
 	hasRamp?: boolean;
 	/** Defaults to 'unknown', or 'inaccessible' for stairs. */

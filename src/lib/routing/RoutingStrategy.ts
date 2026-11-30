@@ -39,3 +39,9 @@ export function getKnownGrade(traversal: PathTraversalView): number | null {
 	const g = traversal.gradePercent;
 	return g !== null && Number.isFinite(g) ? g : null;
 }
+
+/** DEM-derived grade for the direction of travel, or null. Only Easiest routing reads it. */
+export function getKnownDemGrade(traversal: PathTraversalView): number | null {
+	const g = traversal.demGradePercent;
+	return g !== undefined && g !== null && Number.isFinite(g) ? g : null;
+}

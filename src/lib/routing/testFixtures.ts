@@ -173,6 +173,7 @@ export function traversal(
 	overrides: {
 		distanceM?: number;
 		gradePercent?: number | null;
+		demGradePercent?: number | null;
 		elevationChangeM?: number | null;
 		kind?: string;
 		hasStairs?: boolean | null;
@@ -196,6 +197,7 @@ export function traversal(
 		toNodeId: 'b',
 		distanceM: overrides.distanceM ?? 40,
 		elevationChangeM: overrides.elevationChangeM ?? null,
-		gradePercent: overrides.gradePercent ?? null
+		gradePercent: overrides.gradePercent ?? null,
+		demGradePercent: overrides.demGradePercent ?? null
 	};
 }

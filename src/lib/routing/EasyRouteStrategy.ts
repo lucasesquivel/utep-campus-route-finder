@@ -1,5 +1,5 @@
 import { edgeHasStairs, type PathTraversalView } from './campusDataView';
-import { getKnownGrade, type RoutingStrategy } from './RoutingStrategy';
+import { getKnownDemGrade, getKnownGrade, type RoutingStrategy } from './RoutingStrategy';
 
 /**
  * Increment 2 routing mode (SDD 5.5): prefers flatter, stair-free paths when a reasonable
@@ -39,7 +39,8 @@ export class EasyRouteStrategy implements RoutingStrategy {
 
 	/** Direction-aware slope multiplier, always >= 1. */
 	private calculateSlopeFactor(traversal: PathTraversalView): number {
-		const grade = getKnownGrade(traversal);
+		// A tagged grade wins; otherwise the DEM grade. Shortest and ADA never read the DEM grade.
+		const grade = getKnownGrade(traversal) ?? getKnownDemGrade(traversal);
 		if (grade === null || grade === 0) return 1;
 		return grade > 0
 			? 1 + EasyRouteStrategy.EASY_UPHILL_PER_PERCENT * grade

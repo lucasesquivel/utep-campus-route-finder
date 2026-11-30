@@ -59,15 +59,19 @@ describe('elevation in the transformer', () => {
 	it('records node elevations but derives no slopes by default', () => {
 		const data = transform(new ElevationDataset(makeFile()));
 		expect(data.nodes.map((n) => n.elevationM)).toEqual([100, 102, 110]);
-		expect(data.edges.every((e) => e.slopePct === undefined)).toBe(true);
+		expect(data.edges.every((e) => e.slopePct === undefined && e.demSlopePct === undefined)).toBe(
+			true
+		);
 	});
 
 	it('derives slopes only for reliable segments once enabled', () => {
 		const data = transform(new ElevationDataset(makeFile()), true);
 		const first = data.edges.find((e) => e.id === 'w1:0')!;
 		const flagged = data.edges.find((e) => e.id === 'w1:1')!;
-		expect(first.slopePct).toBeCloseTo((2 / first.distanceM) * 100, 2);
-		expect(flagged.slopePct).toBeUndefined();
+		expect(first.demSlopePct).toBeCloseTo((2 / first.distanceM) * 100, 2);
+		expect(flagged.demSlopePct).toBeUndefined();
+		// DEM slopes never go into slopePct, which ADA and Shortest read.
+		expect(data.edges.every((e) => e.slopePct === undefined)).toBe(true);
 	});
 });
 
