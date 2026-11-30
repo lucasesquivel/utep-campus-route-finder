@@ -86,23 +86,25 @@ Hall, Health Sciences and Nursing (2), Sun Bowl Parking Garage (2), and Lhakhang
    expanded by 30 m. `BuildingCatalog` offers only buildings whose centroid is inside it, while
    Campus Data keeps the others as facts. Memorial Gym and Holliday Hall are inside the scope.
    `src/lib/integration/CampusScope.integration.test.ts` checks that every offered building is
-   inside the boundary and can be reached from the University Library in all three modes.
+   inside the boundary and reachable from the University Library by the Shortest route, and
+   that representative routes succeed in all three modes.
 6. **No step counts.** Stairs have no `step_count`, so Easy uses its default per-flight penalty.
 
-## Entrance corrections
+## Entrances to verify next
 
-| Building                             | Problem                                         | Correction                                       |
-| ------------------------------------ | ----------------------------------------------- | ------------------------------------------------ |
-| Mike Loya Academic Services Building | Inferred entrance reachable only by stairs; ADA | Entrance at stair-free path point `n13784099370` |
-|                                      | routes returned NO_ROUTE                        | (about 25 m from the building center)            |
-| Union West                           | Inferred entrance reachable only by stairs; ADA | Entrance at stair-free path point `n9802146258`  |
-|                                      | routes returned NO_ROUTE                        | (about 17 m from the building center)            |
+These are candidates for future verified corrections. No correction is recorded until the door
+is confirmed, because `applyCorrections` marks every corrected entrance as `verified`.
 
-Both are candidates from the 2026-11-26 data audit and must be confirmed on site; their notes
-in the corrections file say so until then. Routes to Business Administration, Hertzog Building,
-Schuster Parking Garage and Advanced Manufacturing and Aerospace are 2 to 3 times the
-straight-line distance, which suggests their inferred entrances are on the wrong side; check
-those doors next.
+| Building                             | Problem                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------ |
+| Mike Loya Academic Services Building | Inferred entrance is reachable only by stairs, so ADA routes fail.       |
+|                                      | Nearest stair-free path point: `n13784099370` (SE corner, W Schuster).   |
+| Union West                           | Inferred entrance is reachable only by stairs, so ADA routes fail.       |
+|                                      | Nearest stair-free path point: `n9802146258` (east side, Kerbey Avenue). |
+
+Routes to Business Administration, Hertzog Building, Schuster Parking Garage and Advanced
+Manufacturing and Aerospace are 2 to 3 times the straight-line distance, which suggests their
+inferred entrances are on the wrong side.
 
 ## How to close the gaps
 
