@@ -214,17 +214,18 @@
 	.map-panel {
 		min-width: 0;
 	}
+	
 	@media (max-width: 800px) {
 		main {
-			max-width: 1344px;
-			margin: auto;
-			display: grid;
-			grid-template-columns: 355px minmax(0, 1fr);
-			gap: 20px;
-			padding: 24px;
-		}		
+			display: flex;
+			flex-direction: column;
+			padding: 14px;
+			gap: 14px;
+		}
+
 		.panel {
 			width: 100%;
 		}
 	}
+
 </style>
