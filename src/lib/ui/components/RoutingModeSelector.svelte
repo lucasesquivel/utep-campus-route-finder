@@ -1,13 +1,15 @@
+
 <script lang="ts">
 	import type { RouteMode } from '../types';
+
 	let {
 		value = $bindable('shortest'),
 		disabled = false
 	}: { value: RouteMode; disabled?: boolean } = $props();
+
 	const options: { value: RouteMode; label: string }[] = [
 		{ value: 'shortest', label: 'Shortest' },
-		{ value: 'easy', label: 'Easy' },
-		{ value: 'ada', label: 'ADA Accessible' }
+		{ value: 'easy', label: 'Easy' }
 	];
 </script>
 
@@ -32,6 +34,7 @@
 	legend {
 		font-weight: 650;
 		margin-bottom: 8px;
+		color: #041e42;
 	}
 	.options {
 		display: flex;
@@ -39,18 +42,23 @@
 		flex-wrap: wrap;
 	}
 	label {
+		display: flex;
+		align-items: center;
+		gap: 5px;
 		padding: 9px 12px;
-		border: 1px solid #c5cbd5;
-		border-radius: 100px;
+		border: 1px solid #b1b3b3;
+		border-radius: 6px;
 		cursor: pointer;
 		font-size: 0.92rem;
+		background: white;
+		color: #041e42;
 	}
 	label.selected {
-		background: #073a71;
-		border-color: #073a71;
+		background: #041e42;
+		border-color: #041e42;
 		color: white;
 	}
 	input {
-		accent-color: #ef7e23;
+		accent-color: #ff8200;
 	}
 </style>

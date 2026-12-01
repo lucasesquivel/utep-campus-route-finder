@@ -76,16 +76,15 @@
 	}
 </script>
 
-<svelte:head
-	><title>UTEP Campus Route Finder</title><meta
-		name="description"
-		content="Explore the UTEP campus and select a walking route."
-	/></svelte:head
->
+<svelte:head>
+	<title>UTEP Campus Route Finder</title>
+	<meta name="description" content="Explore the UTEP campus and select a walking route." />
+</svelte:head>
+
 <div class="site">
 	<header>
 		<div class="brand">
-			<span class="logo">UTEP</span>
+			<img class="logo" src="/UTEP_Flat_Logo_Silver.svg" alt="UTEP" />
 			<div>
 				<h1>Campus Route Finder</h1>
 				<p>Find your way around campus</p>
@@ -118,9 +117,9 @@
 			<RouteControls disabled={!valid} {loading} onsubmit={submitRoute} />
 			<RouteFeedback {route} {error} {loading} />
 			<p class="notice">
-				Building locations and routes come from the campus data in this project. Routes are
-				calculated by the Controller. 3D building heights are estimated from OpenStreetMap floor
-				counts.
+				    This campus route finder is a student project.
+					Route and elevation information may be approximate.
+					Please follow posted campus signs when navigating.
 			</p>
 		</section>
 		<section class="map-panel" aria-label="Campus map">
@@ -130,83 +129,92 @@
 </div>
 
 <style>
+	:global(:root) {
+		--utep-navy: #041e42;
+		--utep-orange: #ff8200;
+		--utep-silver: #b1b3b3;
+	}
 	:global(body) {
 		margin: 0;
-		font-family:
-			system-ui,
-			-apple-system,
-			'Segoe UI',
-			sans-serif;
-		background: #f5f7fa;
-		color: #1b2938;
+		font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		background: #f7f8f9;
+		color: var(--utep-navy);
 	}
 	:global(*) {
 		box-sizing: border-box;
 	}
 	header {
-		background: #092f57;
-		padding: 18px max(22px, calc((100vw - 1300px) / 2));
+		background: var(--utep-navy);
+		border-bottom: 3px solid var(--utep-orange);
+		padding: 16px max(22px, calc((100vw - 1300px) / 2));
 		color: white;
 	}
 	.brand {
 		display: flex;
-		gap: 14px;
+		gap: 16px;
 		align-items: center;
 	}
 	.logo {
-		background: #f47721;
-		color: #102b44;
-		padding: 12px 10px;
-		font-weight: 900;
-		border-radius: 10px;
+		width: 90px;
+		max-height: 54px;
+		height: auto;
+		object-fit: contain;
+		flex-shrink: 0;
 	}
 	h1 {
-		font-size: 1.42rem;
-		line-height: 1.15;
+		font-size: 1.4rem;
+		font-weight: 700;
+		line-height: 1.2;
 		margin: 0;
 	}
 	header p {
-		margin: 5px 0 0;
-		color: #dce8f4;
-		font-size: 0.9rem;
+		margin: 4px 0 0;
+		color: #e4e6e8;
+		font-size: 0.88rem;
 	}
 	main {
 		max-width: 1344px;
 		margin: auto;
 		display: grid;
 		grid-template-columns: 355px minmax(0, 1fr);
-		gap: 22px;
+		gap: 20px;
 		padding: 24px;
 	}
 	.panel {
 		background: white;
-		border-radius: 16px;
-		padding: 22px;
-		box-shadow: 0 3px 24px #1829420d;
+		border: 1px solid #e2e5e9;
+		border-radius: 8px;
+		padding: 24px;
+		box-shadow: 0 1px 4px rgba(4, 30, 66, 0.06);
 		align-self: start;
 	}
 	.panel h2 {
-		margin: 0 0 20px;
-		font-size: 1.25rem;
+		margin: 0 0 18px;
+		font-size: 1.2rem;
+		font-weight: 700;
+		line-height: 1.3;
+		color: #041e42;
 	}
+
 	.field {
-		margin-bottom: 19px;
-	}
+		margin-bottom: 16px;
+	}	
 	.notice {
 		margin-top: 20px;
 		padding-top: 14px;
-		border-top: 1px solid #e2e7ed;
-		font-size: 0.77rem;
-		color: #657181;
-		line-height: 1.5;
-	}
+		border-top: 1px solid #e2e5e9;
+		font-size: 0.82rem;
+		color: #5d6670;
+		line-height: 1.6;
+	}	
 	.validation {
 		font-size: 0.86rem;
-		color: #a32216;
+		color: #9b2619;
 	}
 	.map-panel {
 		min-width: 0;
 	}
+	
 	@media (max-width: 800px) {
 		main {
 			display: flex;
@@ -214,8 +222,10 @@
 			padding: 14px;
 			gap: 14px;
 		}
+
 		.panel {
 			width: 100%;
 		}
 	}
+
 </style>
