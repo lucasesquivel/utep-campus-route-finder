@@ -19,7 +19,7 @@ long it takes to walk.
 1. **Pick a starting building** from the _Starting building_ list.
 2. **Pick a destination** from the _Destination building_ list. It has to be a different
    building.
-3. **Choose a route preference:** _Shortest_, _Easy_ or _ADA Accessible_ (see
+3. **Choose a route preference:** _Shortest_ or _Easy_ (see
    [Route options](#route-options)).
 4. Click **Find Route**.
 
@@ -38,29 +38,28 @@ search again.
 
 You may see one of these messages:
 
-| Message                                                                    | What it means                                                                              |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| _Choose two different buildings._                                          | The start and destination are the same, or one is missing.                                 |
-| _The starting / destination building has no entrance usable in this mode._ | Every known entrance to that building needs stairs, for example. Try another route option. |
-| _No route exists between these locations for the selected mode._           | The mapped paths don't connect the two buildings (or not without stairs, in ADA mode).     |
+| Message                                                                    | What it means                                                                         |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| _Choose two different buildings._                                          | The start and destination are the same, or one is missing.                            |
+| _The starting / destination building has no entrance usable in this mode._ | The app couldn't find a usable entrance to that building. Try the other route option. |
+| _No route exists between these locations for the selected mode._           | The mapped paths don't connect the two buildings.                                     |
 
 ## Route options
 
-| Option             | Best for                                     | How it picks a route                                                                    |
-| ------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **Shortest**       | Getting there fastest                        | The shortest walking distance. Stairs are fine.                                         |
-| **Easy**           | A less tiring walk                           | Takes a slightly longer path to cut down on stairs and steep slopes.                    |
-| **ADA Accessible** | Wheelchairs, strollers, carts, mobility aids | Never uses stairs. If no stair-free route exists, it says so instead of suggesting one. |
+| Option       | Best for              | How it picks a route                                                 |
+| ------------ | --------------------- | -------------------------------------------------------------------- |
+| **Shortest** | Getting there fastest | The shortest walking distance. Stairs are fine.                      |
+| **Easy**     | A less tiring walk    | Takes a slightly longer path to cut down on stairs and steep slopes. |
 
 ## Limitations
 
 The app is a student project and is built on public map data, so please treat its routes as a
 guide, not a guarantee.
 
-- **Accessibility is not verified.** ADA routes avoid every mapped staircase, but the map data
-  doesn't record curb cuts, ramp quality, door widths or construction. Check routes yourself
-  before relying on them, and see UTEP's official accessibility resources for verified
-  information.
+- **Not an accessibility guide.** The campus map data doesn't reliably record curb cuts, ramps,
+  door widths or construction, so the app doesn't offer wheelchair-accessible routes yet. Even
+  Easy routes may include stairs. For accessible routes, see UTEP's official accessibility
+  resources.
 - **Most building entrances are estimated.** Only a few buildings have entrances mapped in
   OpenStreetMap. For the rest, the route starts or ends at the nearest path to the building,
   which may not be an actual door.
@@ -158,6 +157,11 @@ Browser (Svelte UI) ──POST /api/route──▶ RouteController ──▶ Rou
 
 `mode` is `shortest`, `easy` or `ada`. Responses:
 
+> **Experimental ADA routing.** The ADA strategy (`AdaRouteStrategy`, which never uses stairs) is
+> still implemented, tested and accepted by the API, but the interface hides it on purpose. The
+> campus data has no verified accessibility information, so the app shouldn't present these
+> routes as accessible. It will stay hidden until the data is verified.
+
 | Status | Body                                                |
 | ------ | --------------------------------------------------- |
 | 200    | `{ coordinates, distanceMeters, estimatedMinutes }` |
@@ -217,8 +221,9 @@ docs/                         # Data coverage, elevation dataset, test results
   and its known gaps
 - [docs/elevation-dataset.md](docs/elevation-dataset.md): the USGS elevation data and how it's
   processed
-- [docs/test-results/SUMMARY.md](docs/test-results/SUMMARY.md): latest test, lint and build
-  results
+- [docs/test-results/SUMMARY.md](docs/test-results/SUMMARY.md): historical test, lint and
+  build results from an earlier stage of the project. They may not match the current code, so
+  run the scripts above for current results.
 
 ## Data sources and credits
 
